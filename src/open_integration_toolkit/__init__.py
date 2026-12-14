@@ -1,5 +1,5 @@
 """Small, dependency-free primitives for integration workflows."""
-from .consent import ConsentEvent, ConsentStore, EventConflict, Result
+from .consent import ConsentEvent, ConsentStore, EventConflict, EventReceipt, Result
 
-__all__ = ["ConsentEvent", "ConsentStore", "EventConflict", "Result"]
-__version__ = "0.2.0"
+__all__ = ["ConsentEvent", "ConsentStore", "EventConflict", "EventReceipt", "Result"]
+__version__ = "0.3.0"

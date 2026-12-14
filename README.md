@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Early prototype (v0.2.0)** · [PyPI](https://pypi.org/project/open-integration-toolkit/) · [Español](docs/README.es.md)
+**Early prototype (v0.3.0 development)** · [PyPI](https://pypi.org/project/open-integration-toolkit/) · [Español](docs/README.es.md)
 
 Small Python building blocks for reliable integration workflows. The initial module stores versioned consent events in SQLite so duplicate deliveries and out-of-order events do not silently overwrite newer consent decisions.
 
@@ -14,6 +14,7 @@ Small Python building blocks for reliable integration workflows. The initial mod
 - Verifies a custom HMAC-signed consent webhook format before storing events. See [the webhook protocol](docs/webhooks.md).
 
 - Offers an optional, local read-only MCP consent checker. See [MCP setup](docs/mcp.md).
+- Development v0.3.0 adds an optional [HTTP adapter](docs/http.md), [event receipts and bounded local retries](docs/receipts.md), and [automation integration patterns](docs/automation.md).
 
 ## Quick start
 
@@ -25,7 +26,7 @@ python -m pip install open-integration-toolkit==0.2.0
 python -m pip install 'open-integration-toolkit[mcp]==0.2.0'
 ```
 
-For development, clone this repository and run:
+The published package is still v0.2.0 until v0.3.0 is released. For development, clone this repository and run:
 
 ```sh
 python -m venv .venv
@@ -33,6 +34,9 @@ source .venv/bin/activate
 python -m pip install .
 python -m unittest discover -s tests -v
 python examples/consent_demo.py
+# Optional integration tests:
+python -m pip install '.[mcp,http]' httpx
+python -m unittest discover -s tests -v
 ```
 
 Windows PowerShell activation: `.venv\Scripts\Activate.ps1`.
