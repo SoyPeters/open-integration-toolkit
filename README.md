@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Early prototype (v0.1.0)** · [Español](docs/README.es.md)
+**Early prototype (v0.2.0-dev)** · [Español](docs/README.es.md)
 
 Small Python building blocks for reliable integration workflows. The initial module stores versioned consent events in SQLite so duplicate deliveries and out-of-order events do not silently overwrite newer consent decisions.
 
@@ -11,6 +11,7 @@ Small Python building blocks for reliable integration workflows. The initial mod
 - Records stale events without replacing newer state.
 - Denies unknown consent by default, independently for each subject and scope.
 - Uses Python's standard library at runtime.
+- Verifies a custom HMAC-signed consent webhook format before storing events. See [the webhook protocol](docs/webhooks.md).
 
 ## Quick start
 
@@ -41,7 +42,7 @@ The second event is stale. `apply()` returns `APPLIED`, `DUPLICATE`, `STALE`, or
 
 The caller must authenticate events, assign globally unique event IDs, and obtain a trustworthy, monotonically increasing version for each subject/scope from one authoritative source. Do not use local arrival order as event version. Multiple unsynchronized sources need an upstream ordering policy. Use opaque subject IDs; these can still be personal data if linkable.
 
-The prototype does not verify webhook signatures, send messages, manage identity, synchronize external CRM systems, expose MCP tools, enforce legal compliance, encrypt records, or implement retention/deletion policies. A permission read and a subsequent external send are not an atomic operation: a withdrawal can occur between them. Production systems need a separate dispatch coordination strategy, access controls, a retention policy, backups, and security review. If reads fail, callers must stop dispatch rather than assume consent. The database is a local file; this is not a distributed service. An event log grows until a future retention strategy is designed. No real customer data should be used in examples or public reports.
+The optional webhook module verifies only the toolkit's custom signature protocol, not third-party provider formats. The prototype does not send messages, manage identity, synchronize external CRM systems, expose MCP tools, enforce legal compliance, encrypt records, or implement retention/deletion policies. A permission read and a subsequent external send are not an atomic operation: a withdrawal can occur between them. Production systems need a separate dispatch coordination strategy, access controls, a retention policy, backups, and security review. If reads fail, callers must stop dispatch rather than assume consent. The database is a local file; this is not a distributed service. An event log grows until a future retention strategy is designed. No real customer data should be used in examples or public reports.
 
 ## Status and roadmap
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Experimental HMAC-SHA256 consent webhook verification with timestamp tolerance, strict JSON and body-size validation.
+- Additional authentication, replay, conflict and malformed-payload regression tests.
+- Custom webhook protocol documentation and updated vulnerability reporting instructions.
+
 ## 0.1.0 (initial prototype)
 
 - Initial SQLite-backed versioned consent module.
