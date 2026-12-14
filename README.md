@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Early prototype (v0.2.0)** · [Español](docs/README.es.md)
+**Early prototype (v0.2.0)** · [PyPI](https://pypi.org/project/open-integration-toolkit/) · [Español](docs/README.es.md)
 
 Small Python building blocks for reliable integration workflows. The initial module stores versioned consent events in SQLite so duplicate deliveries and out-of-order events do not silently overwrite newer consent decisions.
 
@@ -17,7 +17,15 @@ Small Python building blocks for reliable integration workflows. The initial mod
 
 ## Quick start
 
-Python 3.11 or newer. From this repository:
+Python 3.11 or newer. Install the published version from PyPI:
+
+```sh
+python -m pip install open-integration-toolkit==0.2.0
+# Optional local MCP adapter:
+python -m pip install 'open-integration-toolkit[mcp]==0.2.0'
+```
+
+For development, clone this repository and run:
 
 ```sh
 python -m venv .venv
@@ -52,7 +60,7 @@ The initial implementation was developed with AI assistance for Christopher Pete
 
 ## Distribution
 
-Builds are checked in GitHub Actions. PyPI publication is not yet claimed. Maintainers can follow [the release guide](docs/release.md) to configure trusted publishing.
+Version 0.2.0 was published to [PyPI](https://pypi.org/project/open-integration-toolkit/0.2.0/) via [GitHub Actions Trusted Publishing](https://github.com/SoyPeters/open-integration-toolkit/actions/runs/49350039068), with provenance attestations for the wheel and source distribution. Maintainers can follow [the release guide](docs/release.md) for future releases.
 
 ## License
 
