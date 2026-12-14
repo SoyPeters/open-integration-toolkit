@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Prototipo inicial (v0.2.0-dev)** · [English](../README.md)
+**Prototipo inicial (rama de desarrollo sin publicar)** · [English](../README.md)
 
 Herramientas pequeñas de Python para integraciones confiables. El primer módulo mantiene eventos versionados de consentimiento en SQLite para evitar que reintentos o eventos antiguos sustituyan silenciosamente decisiones más recientes.
 

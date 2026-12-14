@@ -89,7 +89,7 @@ class WebhookTests(unittest.TestCase):
 
     def test_invalid_schema(self):
         for body in (encode(extra=1), encode(version=True), encode(granted=1),
-                     encode(scope=" "), b'{"event_id":"e1"}'):
+                     encode(scope=" "), encode(subject="\ud800"), b'{"event_id":"e1"}'):
             with self.subTest(body=body), self.assertRaises(WebhookError):
                 self.deliver(body)
 

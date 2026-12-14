@@ -29,6 +29,10 @@ class ConsentEvent:
             value = getattr(self, name)
             if not isinstance(value, str) or not value.strip() or len(value) > 256 or value != value.strip():
                 raise ValueError(f"{name} must be a nonempty trimmed string of at most 256 characters")
+            try:
+                value.encode("utf-8", errors="strict")
+            except UnicodeEncodeError as exc:
+                raise ValueError(f"{name} must contain valid Unicode") from exc
         if type(self.version) is not int or not 1 <= self.version <= 2**63 - 1:
             raise ValueError("version must be a positive SQLite-compatible integer")
         if type(self.granted) is not bool:

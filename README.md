@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Early prototype (v0.2.0-dev)** · [Español](docs/README.es.md)
+**Early prototype (unreleased development branch)** · [Español](docs/README.es.md)
 
 Small Python building blocks for reliable integration workflows. The initial module stores versioned consent events in SQLite so duplicate deliveries and out-of-order events do not silently overwrite newer consent decisions.
 
