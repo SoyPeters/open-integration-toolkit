@@ -39,6 +39,13 @@ class ConsentEvent:
             raise ValueError("granted must be a bool")
 
 
+@dataclass(frozen=True, slots=True)
+class EventReceipt:
+    """Recorded outcome of the original delivery; not current consent."""
+    event: ConsentEvent
+    result: Result
+
+
 class ConsentStore:
     """Persistent state; each call uses its own connection and transaction.
 
@@ -106,6 +113,25 @@ class ConsentStore:
             conn.execute("INSERT INTO consent_events VALUES (?, ?, ?, ?, ?, ?)",
                          (event.event_id, *payload, result.value))
             return result
+
+    def get_receipt(self, event_id: str) -> EventReceipt | None:
+        """Look up the original outcome by ID in trusted application code.
+
+        Receipts contain potentially personal data. Do not expose this
+        method directly to unauthenticated callers or AI agents.
+        """
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT event_id, subject, scope, version, granted, result "
+                "FROM consent_events WHERE event_id=?", (event_id,)
+            ).fetchone()
+        if row is None:
+            return None
+        eid, subject, scope, version, granted, result = row
+        if type(granted) is not int or granted not in (0, 1):
+            raise ValueError("invalid stored consent value")
+        return EventReceipt(ConsentEvent(eid, subject, scope, version, bool(granted)),
+                            Result(result))
 
     def is_granted(self, subject: str, scope: str) -> bool:
         """Unknown consent returns False; database errors propagate to caller."""

@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Prototipo inicial (v0.2.0)** · [English](../README.md)
+**Prototipo inicial (v0.3.0 en desarrollo)** · [English](../README.md)
 
 Herramientas pequeñas de Python para integraciones confiables. El primer módulo mantiene eventos versionados de consentimiento en SQLite para evitar que reintentos o eventos antiguos sustituyan silenciosamente decisiones más recientes.
 
@@ -13,6 +13,8 @@ python -m pip install open-integration-toolkit==0.2.0
 # Adaptador MCP local opcional:
 python -m pip install 'open-integration-toolkit[mcp]==0.2.0'
 ```
+
+La versión publicada sigue siendo 0.2.0 hasta que se distribuya la siguiente. La rama de desarrollo incluye un [adaptador HTTP](http.md), [recibos y reintentos limitados](receipts.md) y [patrones de integración n8n/Zapier](automation.md), sin afirmar que sean conectores oficiales.
 
 Para desarrollar, clona el repositorio y ejecuta desde su carpeta:
 
