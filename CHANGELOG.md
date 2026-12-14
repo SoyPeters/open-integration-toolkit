@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (prototype)
+
+- Optional read-only MCP adapter for a configured subject and scope, with protocol-level and stdio tests.
 
 - Experimental HMAC-SHA256 consent webhook verification with timestamp tolerance, strict JSON and body-size validation.
 - Additional authentication, replay, conflict and malformed-payload regression tests.
