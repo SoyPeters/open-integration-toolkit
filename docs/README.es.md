@@ -1,20 +1,22 @@
 # Open Integration Toolkit
 
-**Prototipo inicial (v0.3.0 en desarrollo)** · [English](../README.md)
+**Prototipo inicial (v0.3.0)** · [English](../README.md)
 
 Herramientas pequeñas de Python para integraciones confiables. El primer módulo mantiene eventos versionados de consentimiento en SQLite para evitar que reintentos o eventos antiguos sustituyan silenciosamente decisiones más recientes.
 
 ## Inicio rápido
 
-Necesitas Python 3.11 o superior. Instala la versión publicada en [PyPI](https://pypi.org/project/open-integration-toolkit/0.2.0/):
+Necesitas Python 3.11 o superior. Instala la versión publicada en [PyPI](https://pypi.org/project/open-integration-toolkit/0.3.0/):
 
 ```sh
-python -m pip install open-integration-toolkit==0.2.0
+python -m pip install open-integration-toolkit==0.3.0
 # Adaptador MCP local opcional:
-python -m pip install 'open-integration-toolkit[mcp]==0.2.0'
+python -m pip install 'open-integration-toolkit[mcp]==0.3.0'
+# Adaptador HTTP opcional:
+python -m pip install 'open-integration-toolkit[http]==0.3.0'
 ```
 
-La versión publicada sigue siendo 0.2.0 hasta que se distribuya la siguiente. La rama de desarrollo incluye un [adaptador HTTP](http.md), [recibos y reintentos limitados](receipts.md) y [patrones de integración n8n/Zapier](automation.md), sin afirmar que sean conectores oficiales.
+La versión incluye un [adaptador HTTP](http.md), [recibos y reintentos limitados](receipts.md) y [patrones de integración n8n/Zapier](automation.md), sin afirmar que sean conectores oficiales.
 
 Para desarrollar, clona el repositorio y ejecuta desde su carpeta:
 
@@ -29,6 +31,10 @@ python examples/consent_demo.py
 En PowerShell, activa el entorno con `.venv\Scripts\Activate.ps1`.
 
 El ejemplo procesa una retirada de consentimiento con versión 2, luego un permiso antiguo con versión 1 y finalmente un reintento de la retirada. El permiso se mantiene denegado.
+
+## Colaboración
+
+Prueba el [tutorial HTTP con datos sintéticos](tutorial.md#español) y comparte problemas reproducibles en [Issues](https://github.com/SoyPeters/open-integration-toolkit/issues/new/choose) o casos de uso en [Discussions](https://github.com/SoyPeters/open-integration-toolkit/discussions). No compartas datos de clientes ni credenciales.
 
 ## Contrato técnico
 

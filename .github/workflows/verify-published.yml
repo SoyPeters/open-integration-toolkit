@@ -16,8 +16,11 @@ jobs:
           python-version: '3.13'
       - name: Install exact published wheel from PyPI
         run: |
-          printf '%s\n' 'open-integration-toolkit==0.2.0 --hash=sha256:19e4dc0f4577fed764fad4a119934f349bec95b7772203ee00c4443d6c91479c' > requirements.txt
+          printf '%s\n' 'open-integration-toolkit==0.3.0 --hash=sha256:6605018c2ecc0aab8436d0743207d331060ac8282c5e6b8ddc28c5544943e7a2' > requirements.txt
           python -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r requirements.txt
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Smoke test installed distribution
         run: |
           python - <<'PY'
@@ -25,11 +28,23 @@ jobs:
           from pathlib import Path
           from tempfile import TemporaryDirectory
           from open_integration_toolkit import ConsentEvent, ConsentStore, Result
-          assert version("open-integration-toolkit") == "0.2.0"
+          assert version("open-integration-toolkit") == "0.3.0"
           with TemporaryDirectory() as directory:
               store = ConsentStore(Path(directory) / "demo.sqlite")
               assert store.apply(ConsentEvent("revoke", "demo", "email", 2, False)) == Result.APPLIED
               assert store.apply(ConsentEvent("grant", "demo", "email", 1, True)) == Result.STALE
               assert not store.is_granted("demo", "email")
+          assert store.path
           print("Verified PyPI wheel and consent behavior")
+          PY
+      - name: Install HTTP test dependencies without replacing verified wheel
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple 'fastapi>=0.115,<1' 'uvicorn>=0.30,<1' httpx
+      - name: Execute published-package tutorial
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          text = Path('docs/tutorial.md').read_text(encoding='utf-8')
+          code = text.split('```python\n', 1)[1].split('\n```', 1)[0]
+          exec(compile(code, 'tutorial.py', 'exec'))
           PY

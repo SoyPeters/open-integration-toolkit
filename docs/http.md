@@ -9,13 +9,10 @@ From a checkout of the v0.3.0 code:
 ```sh
 python -m pip install '.[http]'
 export OIT_DEMO_SECRET_HEX="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-python examples/http_server.py &
-SERVER_PID=$!
-python examples/send_webhook.py
-kill "$SERVER_PID"
+python examples/http_server.py
 ```
 
-Wait until the server is listening before running the sender; alternatively run the two scripts in separate terminals with the same securely supplied environment variable. This is a local synthetic example. Do not commit or paste the secret into a public workflow. A fresh database produces applied, stale, duplicate, in that order. Use a new file via OIT_DEMO_DB for a fresh run. Never use customer data.
+Wait until the server is listening. In a second terminal with the same environment and secret, run `python examples/send_webhook.py`. Stop the server with Ctrl+C. For a single-process test that avoids shell or server startup issues, follow the [tutorial](tutorial.md). This is a local synthetic example. Do not commit or paste the secret into a public workflow. A fresh database produces applied, stale, duplicate, in that order. Use a new file via OIT_DEMO_DB for a fresh run. Never use customer data.
 
 Endpoint: POST /consent/events. See [the signing protocol](webhooks.md). Accepted outcomes (HTTP 200): applied, duplicate, stale, redundant. A 400 denotes an invalid or unauthenticated request; 403 means a valid sender is not authorized for this event; 409 denotes conflicting identity or version; 413/415 reject oversized bodies/unsupported formats; 503 denotes unavailable authorization or storage. No identifiers are returned.
 

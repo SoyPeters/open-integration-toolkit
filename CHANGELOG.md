@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.3.0 (development)
+## 0.3.0 (2026-12-14)
 
 - Optional FastAPI adapter for authenticated consent events with explicit sender authorization, bounded body and generic errors.
 - Trusted event receipt lookup and bounded local retries for SQLite contention.
 - Synthetic HTTP examples, automation integration patterns and dependency audit workflow.
-- Integration and regression tests.
+- Integration and regression tests; 63 tests passed with optional dependencies installed on Python 3.11–3.13 before release.
+- Published via Trusted Publishing with provenance attestations.
 
 ## 0.2.0 (prototype)
 
