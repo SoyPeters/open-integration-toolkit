@@ -6,7 +6,15 @@ Herramientas pequeñas de Python para integraciones confiables. El primer módul
 
 ## Inicio rápido
 
-Necesitas Python 3.11 o superior. Desde la carpeta del proyecto:
+Necesitas Python 3.11 o superior. Instala la versión publicada en [PyPI](https://pypi.org/project/open-integration-toolkit/0.2.0/):
+
+```sh
+python -m pip install open-integration-toolkit==0.2.0
+# Adaptador MCP local opcional:
+python -m pip install 'open-integration-toolkit[mcp]==0.2.0'
+```
+
+Para desarrollar, clona el repositorio y ejecuta desde su carpeta:
 
 ```sh
 python -m venv .venv
