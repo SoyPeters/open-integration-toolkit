@@ -1,7 +1,52 @@
 # Open Integration Toolkit
 
-**Early prototype (v0.1.0)**
+**Early prototype (v0.1.0)** · [Español](docs/README.es.md)
 
 Small Python building blocks for reliable integration workflows. The initial module stores versioned consent events in SQLite so duplicate deliveries and out-of-order events do not silently overwrite newer consent decisions.
 
-The initial implementation was developed with AI assistance for Christopher Peters. It is a prototype, not a production deployment, and external adoption has not been established.
+## What it does
+
+- Applies state changes and records event IDs in one SQLite transaction.
+- Rejects reused event IDs with different payloads and conflicting versions.
+- Records stale events without replacing newer state.
+- Denies unknown consent by default, independently for each subject and scope.
+- Uses Python's standard library at runtime.
+
+## Quick start
+
+Python 3.11 or newer. From this repository:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -m unittest discover -s tests -v
+python examples/consent_demo.py
+```
+
+Windows PowerShell activation: `.venv\Scripts\Activate.ps1`.
+
+```python
+from open_integration_toolkit import ConsentEvent, ConsentStore
+
+store = ConsentStore("consent.sqlite")
+store.apply(ConsentEvent("evt-2", "synthetic-001", "email", 2, False))
+store.apply(ConsentEvent("evt-1", "synthetic-001", "email", 1, True))
+assert not store.is_granted("synthetic-001", "email")
+```
+
+The second event is stale. `apply()` returns `APPLIED`, `DUPLICATE`, `STALE`, or `REDUNDANT`; conflicting data raises `EventConflict`.
+
+## Integration contract and limitations
+
+The caller must authenticate events, assign globally unique event IDs, and obtain a trustworthy, monotonically increasing version for each subject/scope from one authoritative source. Do not use local arrival order as event version. Multiple unsynchronized sources need an upstream ordering policy. Use opaque subject IDs; these can still be personal data if linkable.
+
+The prototype does not verify webhook signatures, send messages, manage identity, synchronize external CRM systems, expose MCP tools, enforce legal compliance, encrypt records, or implement retention/deletion policies. A permission read and a subsequent external send are not an atomic operation: a withdrawal can occur between them. Production systems need a separate dispatch coordination strategy, access controls, a retention policy, backups, and security review. If reads fail, callers must stop dispatch rather than assume consent. The database is a local file; this is not a distributed service. An event log grows until a future retention strategy is designed. No real customer data should be used in examples or public reports.
+
+## Status and roadmap
+
+The initial implementation was developed with AI assistance for Christopher Peters. It is an early prototype with local automated tests and synthetic examples. Adoption and downstream impact have not yet been established. No production deployments are claimed. See [ROADMAP.md](ROADMAP.md) for planned work and [CONTRIBUTING.md](CONTRIBUTING.md) for ways to help.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

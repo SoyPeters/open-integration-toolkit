@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-integration-toolkit"
+version = "0.1.0"
+description = "Transactional consent event processing for integration workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Christopher Peters"}]
+keywords = ["consent", "webhooks", "idempotency", "sqlite", "automation"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
