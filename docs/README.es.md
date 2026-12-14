@@ -1,6 +1,6 @@
 # Open Integration Toolkit
 
-**Prototipo inicial (v0.1.0)** · [English](../README.md)
+**Prototipo inicial (rama de desarrollo sin publicar)** · [English](../README.md)
 
 Herramientas pequeñas de Python para integraciones confiables. El primer módulo mantiene eventos versionados de consentimiento en SQLite para evitar que reintentos o eventos antiguos sustituyan silenciosamente decisiones más recientes.
 
@@ -26,6 +26,6 @@ La aplicación que llama a esta biblioteca debe autenticar cada evento, asignar 
 
 ## Limitaciones
 
-No es un CRM ni un servidor MCP. No autentica webhooks, envía mensajes, cifra datos ni garantiza cumplimiento normativo. Una consulta de consentimiento no es atómica con un envío externo; se necesita coordinación adicional antes de usarlo en producción. SQLite se usa como archivo local. Aún no existen políticas de retención o eliminación de eventos. Utiliza identificadores sintéticos para ejemplos públicos. Incluso los identificadores seudónimos pueden ser datos personales.
+No es un CRM ni un servidor MCP. El módulo experimental de webhooks verifica firmas HMAC de un protocolo propio, no de proveedores externos. No envía mensajes, cifra datos ni garantiza cumplimiento normativo. Consulta el [protocolo de webhooks](webhooks.md). Una consulta de consentimiento no es atómica con un envío externo; se necesita coordinación adicional antes de usarlo en producción. SQLite se usa como archivo local. Aún no existen políticas de retención o eliminación de eventos. Utiliza identificadores sintéticos para ejemplos públicos. Incluso los identificadores seudónimos pueden ser datos personales.
 
 El prototipo inicial se desarrolló con asistencia de IA para Christopher Peters. No se han acreditado usuarios externos ni despliegues en producción. Consulta la [hoja de ruta](../ROADMAP.md), las [instrucciones para contribuir](../CONTRIBUTING.md) y la [licencia MIT](../LICENSE).

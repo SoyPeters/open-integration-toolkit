@@ -94,7 +94,7 @@ class ConsentTests(unittest.TestCase):
         self.assertFalse(self.store.is_granted("demo", "email"))
 
     def test_invalid_fields(self):
-        for kw in ({"eid": ""}, {"subject": " demo"}, {"scope": " "}, {"version": 0},
+        for kw in ({"eid": ""}, {"subject": "\ud800"}, {"subject": " demo"}, {"scope": " "}, {"version": 0},
                    {"version": True}, {"version": 2**63}, {"granted": 1}):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
                 self.event(**kw)
