@@ -1,0 +1,27 @@
+name: Integration use case
+description: Describe a real integration problem or request useful functionality
+title: "[Use case]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and desired outcome
+      description: "What integration behavior is difficult today? Describe the real need, without private data."
+    validations:
+      required: true
+  - type: textarea
+    id: ordering
+    attributes:
+      label: Event ordering and failure modes
+      description: "How are IDs, versions, retries and withdrawals handled?"
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround and proposed behavior
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: "I have not included credentials or identifiable customer data."
+          required: true
