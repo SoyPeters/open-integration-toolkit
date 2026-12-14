@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open-source Python primitives for versioned consent events, idempotency, signed webhooks and scoped MCP queries.">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Open Integration Toolkit</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#main" aria-label="Open Integration Toolkit home">
+        <span class="mark" aria-hidden="true">OIT</span>
+        <span>Open Integration Toolkit</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#start">Quick start</a>
+        <a href="#docs">Docs</a>
+        <a href="#es" lang="es">Español</a>
+        <a href="https://github.com/SoyPeters/open-integration-toolkit">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">OPEN SOURCE / PYTHON / MIT</p>
+      <h1>Reliable consent events for integration workflows.</h1>
+      <p class="lead">A small Python toolkit for recording versioned consent decisions, handling duplicate and out-of-order deliveries, authenticating a custom webhook format and exposing narrowly scoped, read-only MCP queries.</p>
+      <div class="actions">
+        <a class="primary" href="#start">Try the example</a>
+        <a class="secondary" href="https://pypi.org/project/open-integration-toolkit/">View on PyPI</a>
+      </div>
+      <p class="note">Public prototype. Python 3.11+. No production-readiness or legal-compliance guarantee.</p>
+    </section>
+    <section aria-labelledby="features">
+      <h2 id="features">What the toolkit does</h2>
+      <div class="cards">
+        <article>
+          <p class="number">01</p>
+          <h3>Consent ordering</h3>
+          <p>A late grant cannot silently overwrite a newer withdrawal. Versions must come from a trusted, authoritative source.</p>
+        </article>
+        <article>
+          <p class="number">02</p>
+          <h3>Idempotent processing</h3>
+          <p>Record unique event IDs and state changes in one SQLite transaction. Reject conflicting deliveries.</p>
+        </article>
+        <article>
+          <p class="number">03</p>
+          <h3>Signed events</h3>
+          <p>Verify exact payload bytes with HMAC-SHA256 and bounded timestamp tolerance for a toolkit-specific protocol.</p>
+        </article>
+        <article>
+          <p class="number">04</p>
+          <h3>Scoped MCP access</h3>
+          <p>An optional local stdio adapter reads only the configured subject and scope. It cannot grant consent or send messages.</p>
+        </article>
+      </div>
+    </section>
+    <section id="start" class="section">
+      <p class="eyebrow">A REPRODUCIBLE EXAMPLE</p>
+      <h2>Try it in a temporary database</h2>
+      <p>Install the published package in a fresh Python environment:</p>
+      <pre><code>python -m pip install open-integration-toolkit</code></pre>
+      <p>Run the following Python example using only synthetic data:</p>
+      <pre><code>from tempfile import TemporaryDirectory
+from pathlib import Path
+from open_integration_toolkit import ConsentEvent, ConsentStore
+
+with TemporaryDirectory() as directory:
+    store = ConsentStore(Path(directory) / "demo.sqlite")
+    print(store.apply(ConsentEvent(
+        "withdrawal-2", "synthetic-001", "email", 2, False
+    )).value)
+    print(store.apply(ConsentEvent(
+        "grant-1", "synthetic-001", "email", 1, True
+    )).value)
+    assert not store.is_granted("synthetic-001", "email")</code></pre>
+      <p class="output">Expected output: <code>applied</code>, then <code>stale</code>. The earlier grant does not undo the later withdrawal.</p>
+      <aside class="notice">
+        <strong>Important boundary</strong>
+        <p>A recorded grant is not permission for an AI agent to dispatch a message. Identity, authorization, retention, deployment security and dispatch-time coordination must be handled separately.</p>
+      </aside>
+    </section>
+    <section id="docs" class="section">
+      <h2>Documentation</h2>
+      <div class="links">
+        <a href="https://github.com/SoyPeters/open-integration-toolkit#readme"><strong>Getting started</strong><span>Installation, scope and limitations</span></a>
+        <a href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/docs/webhooks.md"><strong>Signed webhook protocol</strong><span>Raw-body authentication and timestamp rules</span></a>
+        <a href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/docs/mcp.md"><strong>Local MCP adapter</strong><span>Read-only configuration and safety boundaries</span></a>
+        <a href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/CHANGELOG.md"><strong>Changelog</strong><span>Published and development versions</span></a>
+        <a href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/docs/faq.md"><strong>FAQ</strong><span>Common questions in English and Spanish</span></a>
+        <a href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/CONTRIBUTING.md"><strong>Contributing</strong><span>Reproducible reports and useful feedback</span></a>
+      </div>
+    </section>
+    <section id="es" class="section" lang="es">
+      <p class="eyebrow">DOCUMENTACIÓN EN ESPAÑOL</p>
+      <h2>Integraciones confiables, con límites explícitos</h2>
+      <p>Open Integration Toolkit es una biblioteca de código abierto para registrar eventos de consentimiento versionados, detectar duplicados y evitar que una autorización antigua sustituya una revocación más reciente.</p>
+      <p>Es un prototipo técnico. No sustituye un CRM, no garantiza cumplimiento normativo y no envía mensajes. Los ejemplos usan datos sintéticos.</p>
+      <a class="secondary" href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/docs/README.es.md">Leer documentación en español</a>
+    </section>
+    <section class="section community">
+      <h2>Help make it useful</h2>
+      <p>We are looking for independent feedback on event ordering, retries and integration boundaries. Please use a minimal synthetic example and never share credentials or personal data.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/SoyPeters/open-integration-toolkit/issues/new/choose">Report an issue or use case</a>
+        <a class="secondary" href="https://github.com/SoyPeters/open-integration-toolkit/security">Security policy</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Open Integration Toolkit · MIT License</span>
+    <a href="https://github.com/SoyPeters/open-integration-toolkit/blob/main/LICENSE">License</a>
+    <a href="https://github.com/SoyPeters/open-integration-toolkit">Source</a>
+    <a href="https://pypi.org/project/open-integration-toolkit/">PyPI</a>
+  </footer>
+</body>
+</html>
