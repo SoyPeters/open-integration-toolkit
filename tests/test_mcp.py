@@ -28,9 +28,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         async with Client(server) as client:
             tools = (await client.list_tools()).tools
             self.assertEqual([tool.name for tool in tools], ["check_consent"])
-            self.assertFalse(tools[0].inputSchema.get("properties"))
+            self.assertFalse(tools[0].input_schema.get("properties"))
             result = await client.call_tool("check_consent", {})
-            self.assertFalse(result.isError)
+            self.assertFalse(result.is_error)
             self.assertEqual(result.structured_content, {"granted": False, "available": True})
             self.store.apply(ConsentEvent("grant", "demo", "email", 1, True))
             result = await client.call_tool("check_consent", {})
@@ -70,7 +70,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         )
         async with Client(params) as client:
             result = await client.call_tool("check_consent", {})
-            self.assertFalse(result.isError)
+            self.assertFalse(result.is_error)
             self.assertEqual(result.structured_content, {"granted": True, "available": True})
 
 
