@@ -1,0 +1,35 @@
+name: Verify published package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-published.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install exact published wheel from PyPI
+        run: |
+          printf '%s\n' 'open-integration-toolkit==0.2.0 --hash=sha256:19e4dc0f4577fed764fad4a119934f349bec95b7772203ee00c4443d6c91479c' > requirements.txt
+          python -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r requirements.txt
+      - name: Smoke test installed distribution
+        run: |
+          python - <<'PY'
+          from importlib.metadata import version
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from open_integration_toolkit import ConsentEvent, ConsentStore, Result
+          assert version("open-integration-toolkit") == "0.2.0"
+          with TemporaryDirectory() as directory:
+              store = ConsentStore(Path(directory) / "demo.sqlite")
+              assert store.apply(ConsentEvent("revoke", "demo", "email", 2, False)) == Result.APPLIED
+              assert store.apply(ConsentEvent("grant", "demo", "email", 1, True)) == Result.STALE
+              assert not store.is_granted("demo", "email")
+          print("Verified PyPI wheel and consent behavior")
+          PY
