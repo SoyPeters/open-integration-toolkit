@@ -50,6 +50,10 @@ The optional webhook module verifies only the toolkit's custom signature protoco
 
 The initial implementation was developed with AI assistance for Christopher Peters. It is an early prototype with automated tests and synthetic examples. Adoption and downstream impact have not yet been established. No production deployments are claimed. See [ROADMAP.md](ROADMAP.md) for planned work and [CONTRIBUTING.md](CONTRIBUTING.md) for ways to help.
 
+## Distribution
+
+Builds are checked in GitHub Actions. PyPI publication is not yet claimed. Maintainers can follow [the release guide](docs/release.md) to configure trusted publishing.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
