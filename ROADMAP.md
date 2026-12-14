@@ -1,10 +1,9 @@
 # Roadmap
 
-Planned work, subject to feedback; not a claim of existing capabilities.
+- v0.1: transactional consent storage, duplicate and version conflict handling.
+- v0.2: custom signed webhook protocol and local read-only MCP adapter. Published to PyPI and independently smoke-tested.
+- v0.3 (development): optional HTTP adapter, event receipts, bounded local retries, integration examples and dependency audits.
+- Next: gather independent feedback before adding more database backends or deployment options. Define retention and deletion behavior without weakening deduplication. Investigate a dispatch/outbox contract only with a concrete use case.
+- Defer PostgreSQL, Docker distribution and broader MCP access until requirements and security boundaries are justified.
 
-- v0.1: transactional consent storage, duplicate and version conflict handling, local tests and bilingual getting-started documentation.
-- Next: improve test coverage for failures and concurrent processes; define data retention and migration behavior; collect real integration requirements.
-- v0.2: authentication for a custom webhook protocol and an experimental local read-only MCP adapter.
-- Future: collect real user feedback, add framework integration examples and document a dispatch/outbox contract. Do not expose private state by default.
-
-Adoption evidence: record real independent users, reproducible feedback, merged external contributions and downstream references as they arise. Do not manufacture engagement or download counts.
+Adoption evidence: record genuine independent feedback, downstream references and meaningful merged external contributions as they arise. Do not manufacture engagement or downloads. All current public examples are synthetic.
